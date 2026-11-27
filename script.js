@@ -155,8 +155,9 @@ if (form) {
   const raiz = document.documentElement;
 
   // linha amarela de progresso da rolagem, embaixo da navbar
+    const barra = $(".nav");
   const progresso = () =>
-    raiz.style.setProperty("--p", (raiz.scrollTop / ((raiz.scrollHeight - raiz.clientHeight) || 1)).toFixed(3));
+    barra.style.setProperty("--p", (raiz.scrollTop / ((raiz.scrollHeight - raiz.clientHeight) || 1)).toFixed(3));
   addEventListener("scroll", progresso, { passive: true });
   progresso();
 
@@ -250,7 +251,7 @@ if (form) {
         for (let k = 0; k < 2; k++) {
           const wx = n((x + 4 + r() * (w - 14)) / 14) * 14 + 4, wy = n((hor - vis + 8 + r() * (vis - 22)) / 18) * 18 + 5;
           if (wx > x + 2 && wx + 6 < x + w - 2 && wy > y + 2 && wy + 8 < hor)
-            l += `<rect class="lit" style="animation-delay:-${(r() * 4).toFixed(1)}s" x="${wx}" y="${wy}" width="6" height="8"/>`;
+            l += `<rect class="lit" x="${wx}" y="${wy}" width="6" height="8"/>`;
         }
     };
     for (let x = c + 120, i = 0; x < c + 540; i++) { // grupo principal, à direita
@@ -279,7 +280,7 @@ if (form) {
     return svg(h, b);
   }
 
-  // lago + ponte Siqueira Campos: tabuleiro longo e baixo, pilares, vão central elevado e postes altos
+  // lago + ponte Siqueira Campos (tabuleiro longo e baixo, pilares, vão central elevado, postes altos)
   function lago(seed) {
     const r = sorteio(seed + 50);
     const topo = (x) => {
@@ -295,15 +296,17 @@ if (form) {
     }
     for (let x = 100; x < W; x += 150) {
       const yt = topo(x);
-      pos += `<rect x="${x}" y="${n(yt - 26)}" width="2.4" height="26"/><rect x="${x}" y="${n(yt - 26)}" width="10" height="2.4"/><circle class="lamp" cx="${x + 9}" cy="${n(yt - 22)}" r="2.8"/>`;
+      pos += `<rect x="${x}" y="${n(yt - 26)}" width="2.4" height="26"/><rect x="${x}" y="${n(yt - 26)}" width="10" height="2.4"/><circle class="halo" cx="${x + 9}" cy="${n(yt - 22)}" r="9"/><circle class="lamp" cx="${x + 9}" cy="${n(yt - 22)}" r="2.8"/>`;
     }
-    return svg(110, `<rect class="agua" y="48" width="${W}" height="62"/><g class="rip">${rip}</g><g class="ponte"><path d="M0 46H${c - 300}Q${c} 14 ${c + 300} 46H${W}V40H${c + 300}Q${c} 8 ${c - 300} 40H0Z"/>${pil}${pos}</g>`);
+    const base = `<rect class="agua" y="48" width="${W}" height="62"/><g class="ponte"><path d="M0 46H${c - 300}Q${c} 14 ${c + 300} 46H${W}V40H${c + 300}Q${c} 8 ${c - 300} 40H0Z"/>${pil}${pos}</g>`;
+    // as marolas ficam numa camada separada, que anda pela placa de vídeo (sem redesenhar)
+    return svg(110, base) + `<div class="marola">${svg(110, `<g class="rip">${rip}</g>`)}</div>`;
   }
 
   // orla: calçadão de areia, palmeiras, quiosques e postes
   function orla(seed) {
     const r = sorteio(seed + 90), base = 80;
-    let d = `M0 ${base}`, tr = "", fo = "", qq = "";
+    let d = `M0 ${base}`, tr = "", fo = "", qq = "", pt = "";
     for (let x = 0; x < W; x += 200) d += `Q${x + 100} ${base - 10} ${x + 200} ${base}`;
     d += "V110H0Z";
     for (let x = 50; x < W; x += 120 + r() * 130) {
@@ -315,10 +318,10 @@ if (form) {
       });
     }
     for (let x = 160 + r() * 100; x < W; x += 330 + r() * 260)
-      qq += `<rect x="${n(x)}" y="${base - 18}" width="38" height="18"/><path d="M${n(x - 5)} ${base - 18}L${n(x + 19)} ${base - 30}L${n(x + 43)} ${base - 18}Z"/>`;
+      qq += `<rect class="qc" x="${n(x)}" y="${base - 18}" width="38" height="18"/><path class="qt" d="M${n(x - 5)} ${base - 18}L${n(x + 19)} ${base - 30}L${n(x + 43)} ${base - 18}Z"/>`;
     for (let x = 100; x < W; x += 210)
-      qq += `<rect x="${x}" y="${base - 28}" width="2.5" height="28"/><circle class="lamp" cx="${x + 1}" cy="${base - 30}" r="3.2"/>`;
-    return svg(110, `<path class="areia" d="${d}"/><g class="tronco">${tr}</g><g class="fo">${fo}</g><g class="qq">${qq}</g>`);
+      pt += `<rect x="${x}" y="${base - 28}" width="2.5" height="28"/><circle class="halo" cx="${x + 1}" cy="${base - 30}" r="9"/><circle class="lamp" cx="${x + 1}" cy="${base - 30}" r="3.2"/>`;
+    return svg(110, `<path class="areia" d="${d}"/><g class="tronco">${tr}</g><g class="fo">${fo}</g>${qq}<g class="pts">${pt}</g>`);
   }
 
   const andorinha = "M0 10Q9 1 18 9Q25 4 33 11Q24 8 18 14Q9 8 0 10Z";
@@ -332,11 +335,12 @@ if (form) {
 
   // seção e "semente" do desenho (cada seção ganha um arranjo um pouco diferente)
   const alvos = [[".hero", 3], ["#beneficios", 5], ["#como-funciona", 11], ["#quem-somos", 14], ["#contato", 17]];
-  const camadas = [];
+  const secs = [], camadas = [];
 
   alvos.forEach(([sel, seed]) => {
     const sec = document.querySelector(sel);
     if (!sec) return;
+    const i = secs.push(sec) - 1;
     const fundo = document.createElement("div");
     fundo.className = "fundo";
     fundo.setAttribute("aria-hidden", "true");
@@ -346,7 +350,7 @@ if (form) {
       d.className = "camada " + cls;
       d.innerHTML = html;
       fundo.appendChild(d);
-      camadas.push({ d, sec, sx, sub });
+      camadas.push({ d, i, sx, sub, ceu: cls === "ceu" });
     };
     if (sel === ".hero") nova("ceu", ceu, 0, 0);
     nova("tras", torres(seed), 0.04, 60);
@@ -358,17 +362,25 @@ if (form) {
 
   if (calmo) return; // quem pede "reduzir movimento" vê tudo parado
 
+  // posições das seções ficam guardadas: durante a rolagem não se mede nada (isso deixava travado)
+  let geo = [];
+  const medir = () => {
+    const y0 = scrollY;
+    geo = secs.map((s) => { const r = s.getBoundingClientRect(); return { top: r.top + y0, h: r.height }; });
+  };
   const entre = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
   function atualizar() {
-    const vh = innerHeight;
-    camadas.forEach(({ d, sec, sx, sub }) => {
-      const r = sec.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 400) return; // fora da tela
+    const vh = innerHeight, y0 = scrollY;
+    camadas.forEach(({ d, i, sx, sub, ceu }) => {
+      const g = geo[i];
+      if (!g) return;
+      const top = g.top - y0, bottom = top + g.h;
+      if (bottom < -200 || top > vh + 400) return; // fora da tela
       let x = 0, y = 0;
-      if (d.classList.contains("ceu")) y = Math.max(0, -r.top) * 0.3; // sol e nuvens ficam para trás
+      if (ceu) y = Math.max(0, -top) * 0.3; // sol e nuvens ficam para trás
       else {
-        x = (r.top + r.height / 2 - vh / 2) * sx; // a paisagem desliza de lado
-        y = (1 - entre(vh + 150 - r.bottom, 0, 450)) * sub; // sobe ao entrar na tela
+        x = (top + g.h / 2 - vh / 2) * sx; // a paisagem desliza de lado
+        y = (1 - entre(vh + 150 - bottom, 0, 450)) * sub; // sobe ao entrar na tela
       }
       d.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
     });
@@ -380,6 +392,7 @@ if (form) {
     requestAnimationFrame(() => { pedido = false; atualizar(); });
   };
   addEventListener("scroll", pedir, { passive: true });
-  addEventListener("resize", pedir);
+  new ResizeObserver(() => { medir(); pedir(); }).observe(document.body);
+  medir();
   atualizar();
 })();
