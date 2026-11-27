@@ -271,3 +271,53 @@ html[data-tema="dark"] .sl-text,html[data-tema="dark"] .sl-card,html[data-tema="
 html[data-tema="dark"] .sl-kicker,html[data-tema="dark"] .sl-desc,html[data-tema="dark"] .sl-card-t small{color:var(--cream-80)}
 html[data-tema="dark"] .sl-cta-txt{border-color:rgb(255 255 233/.55)}
 html[data-tema="dark"] .sl-cta:hover .sl-cta-txt{background:var(--cream);color:var(--blue-deep)}
+
+/* ========== FUNDO: ORLA DE PALMAS COM A PONTE SIQUEIRA CAMPOS ========== */
+section>.wrap{position:relative;z-index:1}
+section,.hero{padding-bottom:270px}
+.fundo{position:absolute;inset:0 0 48px;z-index:0;overflow:hidden;pointer-events:none}
+.camada{position:absolute;left:0;bottom:0;width:100%}
+.cn{display:block;width:2800px;max-width:none;height:auto;margin-left:calc(50% - 1400px)}
+.tras{fill:var(--c1);opacity:var(--o1)}
+.frente{fill:var(--c2);opacity:var(--o2)}
+.lago{bottom:22px}
+.agua{fill:var(--agua)}
+.rip{fill:var(--agua2);animation:marola 6s ease-in-out infinite alternate}
+.ponte,.fo,.qq{fill:var(--palma)}
+.areia{fill:var(--areia)}
+.tronco{fill:none;stroke:var(--palma);stroke-width:3.5;stroke-linecap:round}
+.jan{fill:var(--win)}
+.lit{fill:var(--lit)}
+.lamp{fill:#FFFFF2!important}
+@keyframes marola{to{transform:translateX(-26px)}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes nuvem{from{transform:translateX(-200px)}to{transform:translateX(calc(100vw + 200px))}}
+
+/* modo dia: cores do manual; as janelas "acesas" só aparecem à noite */
+.s-yellow{--c1:#A34D13;--o1:.16;--c2:#A34D13;--o2:.3;--win:#FFFFE9;--lit:#FFFFE9;--agua:#2569CB;--agua2:#2E7DE7;--areia:var(--cream);--palma:#A34D13}
+.s-cream{--c1:#2E7DE7;--o1:.16;--c2:#2E7DE7;--o2:.3;--win:#FFFFE9;--lit:#FFFFE9;--agua:#2E7DE7;--agua2:#2569CB;--areia:var(--yellow);--palma:#123F86}
+.s-dark,.s-blue{--c1:#123F86;--o1:.4;--c2:#123F86;--o2:.65;--win:#2E7DE7;--lit:#2E7DE7;--agua:#123F86;--agua2:#2569CB;--areia:var(--orange);--palma:#123F86}
+
+/* céu do topo: sol, nuvens e andorinhas (sempre em par) */
+.ceu{top:0;bottom:auto;height:520px}
+.sol{position:absolute;right:9%;top:96px;width:190px;height:190px;border-radius:50%;background:var(--cream);opacity:.7;box-shadow:0 0 0 30px rgb(255 255 233/.22),0 0 0 64px rgb(255 255 233/.12)}
+.nuvem{position:absolute;left:0;height:30px;border-radius:999px;background:var(--cream);opacity:.85;animation:nuvem linear infinite}
+.nuvem::before,.nuvem::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.nuvem::before{width:46px;height:46px;left:16px;top:-24px}
+.nuvem::after{width:32px;height:32px;right:18px;top:-16px}
+.par{position:absolute;left:0;width:70px;fill:var(--palma);animation:nuvem linear infinite}
+
+/* modo noite: janelas amarelas, luzes dos postes brancas */
+html[data-tema="dark"] section{--c1:#2E7DE7;--o1:.26;--c2:#2E7DE7;--o2:.42;--win:#2569CB;--lit:var(--yellow);--agua:#2569CB;--agua2:#2E7DE7;--areia:var(--orange);--palma:var(--yellow)}
+html[data-tema="dark"] .lit{animation:twinkle 3.4s ease-in-out infinite}
+html[data-tema="dark"] .lamp{filter:drop-shadow(0 0 4px #FFFFF2) drop-shadow(0 0 10px rgb(255 255 242/.6))}
+html[data-tema="dark"] .sol{opacity:.9;box-shadow:0 0 0 26px rgb(255 255 233/.07),0 0 0 56px rgb(255 255 233/.04),0 0 90px rgb(255 255 233/.25)}
+html[data-tema="dark"] .nuvem{opacity:.12}
+html[data-tema="dark"] .par{fill:var(--cream)}
+
+@media(max-width:767px){
+  .cn{width:1700px;margin-left:calc(50% - 850px)}
+  .lago{bottom:14px}
+  section,.hero{padding-bottom:190px}
+  .sol{width:120px;height:120px;right:6%;top:150px}
+}
