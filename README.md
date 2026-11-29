@@ -5,7 +5,7 @@ Landing page institucional e de captação de leads para a [Hold Stay](https://h
 ## Stack
 
 - **Frontend:** HTML, CSS e JavaScript (100% estático, sem framework nem banco de dados)
-- **Contato:** WhatsApp direto + cópia automática por e-mail via [FormSubmit](https://formsubmit.co)
+- **Contato:** WhatsApp direto + cópia opcional por e-mail via [FormSubmit](https://formsubmit.co) quando `SITE.leadsEmail` estiver configurado
 - **Deploy:** Vercel
 
 ## Estrutura de arquivos
@@ -15,10 +15,10 @@ Landing page institucional e de captação de leads para a [Hold Stay](https://h
 ├── privacidade.html     ← Política de Privacidade (LGPD)
 ├── config.js            ← Dados de negócio: SITE, PROPERTIES, AREA_CODES
 ├── script.js            ← Links, formulário, animações, tema
-├── cenario.js           ← Fundo SVG animado (orla de Palmas)
+├── cenario.js           ← Fundo SVG em camadas com orla de Palmas e prédios ao longe
 ├── slider.js            ← Carrossel do portfólio
 ├── style.css            ← Estilos globais, tema escuro, responsivo
-├── public/img/          ← Imagens (logo, fotos dos imóveis, favicon)
+├── public/img/          ← Identidade visual, retratos e fotos dos imóveis
 ├── vercel.json          ← Configuração de deploy
 └── .vercelignore        ← Arquivos excluídos do deploy estático
 ```
@@ -29,9 +29,13 @@ Landing page institucional e de captação de leads para a [Hold Stay](https://h
 2. O JavaScript valida os campos no navegador (incluindo DDDs brasileiros válidos).
 3. Ao enviar:
    - Abre o WhatsApp em nova aba com a mensagem pronta.
-   - Envia a mesma mensagem em segundo plano para `SITE.leadsEmail` (`contato@holdstay.com.br`) via `formsubmit.co`.
+   - Se `SITE.leadsEmail` estiver preenchido, envia uma cópia em segundo plano via FormSubmit.
 
-> **Ativação única do e-mail:** no primeiro envio do formulário, o FormSubmit enviará um e-mail de confirmação para `contato@holdstay.com.br`. Basta clicar no link de ativação uma única vez para começar a receber todas as cópias.
+> Para habilitar cópias por e-mail, preencha `SITE.leadsEmail` em `config.js` e conclua a ativação solicitada pelo FormSubmit no primeiro envio.
+
+## Cenário
+
+`cenario.js` desenha a orla de Palmas em camadas SVG: céu, prédios ao longe, lago, ponte Siqueira Campos e calçadão com palmeiras. As cores acompanham os temas claro e escuro do site.
 
 ## Como rodar localmente
 
