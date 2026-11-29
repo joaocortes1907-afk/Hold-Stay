@@ -2,10 +2,11 @@
 const SITE = {
   whatsapp: "5594991359550",   // WhatsApp que recebe as mensagens (só números: 55 + DDD + número)
   email: "contato@holdstay.com.br",
+  leadsEmail: "contato@holdstay.com.br", // e-mail que recebe cópia de cada formulário via FormSubmit
   instagram: "hold.stay",
 };
 
-// DDDs válidos do Brasil (mesma lista usada pelo servidor em /api/leads)
+// DDDs válidos do Brasil
 const AREA_CODES = new Set([
   "11", "12", "13", "14", "15", "16", "17", "18", "19",
   "21", "22", "24", "27", "28", "31", "32", "33", "34", "35", "37", "38",

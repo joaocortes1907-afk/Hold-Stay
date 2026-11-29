@@ -21,7 +21,7 @@ const year = $("#year"); if (year) year.textContent = new Date().getFullYear();
 const count = $("#count");
 if (count) count.textContent = PROPERTIES.length;
 
-// ===== Formulário (salva no backend e abre o WhatsApp) =====
+// ===== Formulário (envia cópia por e-mail e abre o WhatsApp) =====
 const form = $("#lead-form");
 if (form) {
   const TYPES = { casa: "uma casa", studio_loft: "um studio/loft", apartamento: "um apartamento", outro: "um imóvel" };
@@ -82,10 +82,7 @@ if (form) {
     $("#success").hidden = false;
   }
 
-  const serverErr = $("#server-err");
-  const submitBtn = $("#submit");
-
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!Object.keys(rules).map(check).every(Boolean)) return;
 
@@ -94,7 +91,6 @@ if (form) {
       phone: form.elements.phone.value,
       email: form.elements.email.value.trim(),
       property_type: form.elements.property_type.value,
-      lgpd_consent: true,
       website: form.elements.website.value, // campo escondido anti-spam
     };
     if (data.website) { form.hidden = true; $("#success").hidden = false; return; } // robô: finge que deu certo
@@ -102,31 +98,30 @@ if (form) {
     const msg = `Olá! Sou ${data.full_name}, acabei de preencher o formulário no site. Tenho ${TYPES[data.property_type]} e quero saber mais sobre a gestão da Hold Stay.\n\nTelefone: ${data.phone}\nE-mail: ${data.email}`;
     const url = wa(msg);
 
-    // desabilita o botão e mostra loading
-    submitBtn.disabled = true;
-    serverErr.hidden = true;
+    // abre o WhatsApp em outra aba (precisa ser síncrono com o clique para não ser bloqueado)
+    const aberto = window.open(url, "_blank");
 
-    try {
-      const res = await fetch("/api/leads", {
+    // envia a mesma mensagem por e-mail em segundo plano (sem precisar de servidor)
+    const notifyEmail = SITE.leadsEmail || SITE.email;
+    if (notifyEmail) {
+      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(notifyEmail)}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const body = await res.json().catch(() => ({}));
-
-      if (!res.ok) {
-        serverErr.textContent = body.error || "Não foi possível enviar. Tente novamente.";
-        serverErr.hidden = false;
-        submitBtn.disabled = false;
-        return;
-      }
-    } catch {
-      // se a API não estiver disponível, ainda abre o WhatsApp como fallback
-      console.warn("API /api/leads indisponível, prosseguindo com WhatsApp.");
+        keepalive: true,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `Novo lead Hold Stay: ${data.full_name}`,
+          _replyto: data.email,
+          _template: "box",
+          _captcha: "false",
+          Mensagem: msg,
+          Nome: data.full_name,
+          WhatsApp: data.phone,
+          Email: data.email,
+          Tipo_do_imovel: LABELS[data.property_type],
+        }),
+      }).catch(() => {});
     }
 
-    // abre o WhatsApp em outra aba (precisa ser síncrono com o gesto do user em mobile)
-    const aberto = window.open(url, "_blank");
     showSuccess(url, !!aberto);
   });
 }
