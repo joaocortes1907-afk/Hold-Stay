@@ -34,22 +34,8 @@ document.querySelectorAll("[data-ig]").forEach((a) => {
 const year = $("#year"); if (year) year.textContent = new Date().getFullYear();
 
 // ===== Portfólio =====
-const track = $("#track");
-if (track) {
-  $("#count").textContent = PROPERTIES.length;
-  const house = '<svg class="ico big" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 21v-7h6v7"/></svg>';
-  track.innerHTML = PROPERTIES.map((p) => `
-    <article class="card prop">
-      <div class="prop-img">${p.photo ? `<img src="${p.photo}" alt="${p.title}" loading="lazy">` : house}<span class="badge">Gestão ativa</span></div>
-      <div class="prop-body">
-        <h3>${p.title}</h3>
-        ${p.highlights.length ? `<ul class="tags">${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>` : ""}
-        <a class="btn btn-sun" href="${p.url}" target="_blank" rel="noopener noreferrer">Ver no Airbnb</a>
-      </div>
-    </article>`).join("");
-  $("#prev").onclick = () => track.scrollBy({ left: -344, behavior: "smooth" });
-  $("#next").onclick = () => track.scrollBy({ left: 344, behavior: "smooth" });
-}
+const count = $("#count");
+if (count) count.textContent = PROPERTIES.length;
 
 // ===== Formulário (abre o WhatsApp em outra aba e o site continua aberto) =====
 const form = $("#lead-form");
@@ -155,11 +141,13 @@ if (form) {
   const raiz = document.documentElement;
 
   // linha amarela de progresso da rolagem, embaixo da navbar
-    const barra = $(".nav");
-  const progresso = () =>
-    barra.style.setProperty("--p", (raiz.scrollTop / ((raiz.scrollHeight - raiz.clientHeight) || 1)).toFixed(3));
-  addEventListener("scroll", progresso, { passive: true });
-  progresso();
+  const barra = $(".nav");
+  if (barra) {
+    const progresso = () =>
+      barra.style.setProperty("--p", (raiz.scrollTop / ((raiz.scrollHeight - raiz.clientHeight) || 1)).toFixed(3));
+    addEventListener("scroll", progresso, { passive: true });
+    progresso();
+  }
 
   if (calmo) return; // quem pede "reduzir movimento" no sistema não vê as animações abaixo
 

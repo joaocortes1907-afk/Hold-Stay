@@ -196,26 +196,5 @@
 </a>
 <script src="script.js"></script>
 <script src="slider.js"></script>
-<script>
-      const removeNetlifyBadge = () => {
-        document.querySelectorAll('body > *').forEach((el) => {
-          if (
-            el.tagName.toLowerCase().includes('netlify') ||
-            (el.shadowRoot && el.shadowRoot.innerHTML.includes('Netlify'))
-          ) {
-            el.remove();
-          }
-        });
-      };
-
-      // Executa imediatamente caso o Netlify já tenha injetado antes do script rodar
-      removeNetlifyBadge();
-
-      // Continua observando caso o Netlify injete depois
-      const observer = new MutationObserver(removeNetlifyBadge);
-      observer.observe(document.body, { childList: true });
-    </script>
-  </body>
-</html>
 </body>
 </html>
