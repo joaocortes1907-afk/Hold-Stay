@@ -2,7 +2,7 @@
 const SITE = {
   whatsapp: "5594991359550",   // WhatsApp que recebe as mensagens (só números: 55 + DDD + número)
   email: "contato@holdstay.com.br",
-  leadsEmail: "contato@holdstay.com.br", // e-mail que recebe cópia de cada formulário via FormSubmit
+  leadsEmail: "",              // preencha quando tiver o e-mail que receberá cópia via FormSubmit
   instagram: "hold.stay",
 };
 

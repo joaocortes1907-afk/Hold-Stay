@@ -101,10 +101,9 @@ if (form) {
     // abre o WhatsApp em outra aba (precisa ser síncrono com o clique para não ser bloqueado)
     const aberto = window.open(url, "_blank");
 
-    // envia a mesma mensagem por e-mail em segundo plano (sem precisar de servidor)
-    const notifyEmail = SITE.leadsEmail || SITE.email;
-    if (notifyEmail) {
-      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(notifyEmail)}`, {
+    // envia a mesma mensagem por e-mail em segundo plano (só se leadsEmail estiver preenchido)
+    if (SITE.leadsEmail) {
+      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SITE.leadsEmail)}`, {
         method: "POST",
         keepalive: true,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
