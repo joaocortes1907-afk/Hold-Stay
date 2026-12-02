@@ -4,11 +4,13 @@
 const $ = (s, r = document) => r.querySelector(s);
 const wa = (t) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t)}`;
 const IG = `https://instagram.com/${SITE.instagram}`;
+const EMAIL_SUBJECT = "Quero anunciar meu imóvel com a Hold Stay";
+const EMAIL_BODY = "Olá! Quero anunciar meu imóvel com a Hold Stay.\n\nGostaria de saber mais sobre a gestão do meu imóvel. Podemos conversar?";
 
 // ===== Links de contato =====
 document.querySelectorAll("[data-wa]").forEach((a) => (a.href = wa(a.dataset.wa)));
 document.querySelectorAll("[data-mail]").forEach((a) => {
-  a.href = `mailto:${SITE.email}`;
+  a.href = `mailto:${SITE.email}?subject=${encodeURIComponent(EMAIL_SUBJECT)}&body=${encodeURIComponent(EMAIL_BODY)}`;
   if (a.dataset.mailText !== undefined) a.textContent = SITE.email;
 });
 document.querySelectorAll("[data-ig]").forEach((a) => {
