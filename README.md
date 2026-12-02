@@ -5,7 +5,7 @@ Landing page institucional e de captação de leads para a [Hold Stay](https://h
 ## Stack
 
 - **Frontend:** HTML, CSS e JavaScript (100% estático, sem framework nem banco de dados)
-- **Contato:** WhatsApp direto + cópia opcional por e-mail via [FormSubmit](https://formsubmit.co) quando `SITE.leadsEmail` estiver configurado
+- **Contato:** WhatsApp direto + cópia do lead por e-mail via [FormSubmit](https://formsubmit.co)
 - **Deploy:** Vercel
 
 ## Estrutura de arquivos
@@ -29,9 +29,9 @@ Landing page institucional e de captação de leads para a [Hold Stay](https://h
 2. O JavaScript valida os campos no navegador (incluindo DDDs brasileiros válidos).
 3. Ao enviar:
    - Abre o WhatsApp em nova aba com a mensagem pronta.
-   - Se `SITE.leadsEmail` estiver preenchido, envia uma cópia em segundo plano via FormSubmit.
+   - Envia nome, telefone/WhatsApp, e-mail e tipo do imóvel para `holdstay.pmw@gmail.com` pelo FormSubmit.
 
-> Para habilitar cópias por e-mail, preencha `SITE.leadsEmail` em `config.js` e conclua a ativação solicitada pelo FormSubmit no primeiro envio.
+> **Ativação inicial:** no primeiro envio, o FormSubmit envia um e-mail para confirmar `holdstay.pmw@gmail.com`. Confirme esse endereço para liberar os próximos envios.
 
 ## Cenário
 
@@ -47,4 +47,4 @@ npx serve .
 
 ## Deploy
 
-O deploy é automático na Vercel ao fazer `git push` na branch `main` (sem necessidade de variáveis de ambiente).
+O deploy é automático na Vercel ao fazer `git push` na branch `main`.

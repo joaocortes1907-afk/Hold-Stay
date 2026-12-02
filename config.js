@@ -1,8 +1,7 @@
 // ===== CONFIGURAÇÃO (troque pelos dados reais) =====
 const SITE = {
-  whatsapp: "5594991359550",   // WhatsApp que recebe as mensagens (só números: 55 + DDD + número)
-  email: "contato@holdstay.com.br",
-  leadsEmail: "",              // preencha quando tiver o e-mail que receberá cópia via FormSubmit
+  whatsapp: "5521970316623",   // WhatsApp que recebe as mensagens (só números: 55 + DDD + número)
+  email: "holdstay.pmw@gmail.com",
   instagram: "hold.stay",
 };
 

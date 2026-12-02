@@ -69,11 +69,15 @@ if (form) {
     els.forEach((el) => el.addEventListener("blur", () => check(name)));
   });
 
-  function showSuccess(url, aberto) {
+  function showSuccess(url, aberto, emailEnviado) {
     $("#success h3").textContent = "Recebemos seus dados!";
-    $("#success p").textContent = aberto
-      ? "Abrimos o WhatsApp em outra aba para você falar direto com a nossa equipe. É só enviar a mensagem."
-      : "Toque no botão abaixo para abrir o WhatsApp e enviar a mensagem para a nossa equipe.";
+    $("#success p").textContent = emailEnviado
+      ? aberto
+        ? "Seus dados foram encaminhados à equipe. Também abrimos o WhatsApp; envie a mensagem para continuar a conversa."
+        : "Seus dados foram encaminhados à equipe. Se quiser, toque abaixo para continuar pelo WhatsApp."
+      : aberto
+        ? "O WhatsApp foi aberto com seus dados. Envie a mensagem para falar com a equipe; o aviso por e-mail não pôde ser enviado agora."
+        : "Toque abaixo para abrir o WhatsApp e enviar seus dados. O aviso por e-mail não pôde ser enviado agora.";
     const botao = $("#success-wa");
     botao.href = url;
     botao.hidden = false;
@@ -82,7 +86,7 @@ if (form) {
     $("#success").hidden = false;
   }
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!Object.keys(rules).map(check).every(Boolean)) return;
 
@@ -92,6 +96,7 @@ if (form) {
       email: form.elements.email.value.trim(),
       property_type: form.elements.property_type.value,
       website: form.elements.website.value, // campo escondido anti-spam
+      lgpd_consent: form.elements.lgpd_consent.checked,
     };
     if (data.website) { form.hidden = true; $("#success").hidden = false; return; } // robô: finge que deu certo
 
@@ -101,27 +106,32 @@ if (form) {
     // abre o WhatsApp em outra aba (precisa ser síncrono com o clique para não ser bloqueado)
     const aberto = window.open(url, "_blank");
 
-    // envia a mesma mensagem por e-mail em segundo plano (só se leadsEmail estiver preenchido)
-    if (SITE.leadsEmail) {
-      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SITE.leadsEmail)}`, {
+    const botaoEnviar = $("#submit");
+    botaoEnviar.disabled = true;
+    let emailEnviado = false;
+    try {
+      const resposta = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SITE.email)}`, {
         method: "POST",
-        keepalive: true,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           _subject: `Novo lead Hold Stay: ${data.full_name}`,
           _replyto: data.email,
-          _template: "box",
           _captcha: "false",
-          Mensagem: msg,
+          _honey: data.website,
           Nome: data.full_name,
           WhatsApp: data.phone,
           Email: data.email,
           Tipo_do_imovel: LABELS[data.property_type],
+          Mensagem: msg,
         }),
-      }).catch(() => {});
+      });
+      const resultado = await resposta.json().catch(() => ({}));
+      emailEnviado = resposta.ok && resultado.success !== false;
+    } catch {
+      emailEnviado = false;
     }
 
-    showSuccess(url, !!aberto);
+    showSuccess(url, !!aberto, emailEnviado);
   });
 }
 
