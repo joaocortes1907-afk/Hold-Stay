@@ -1,50 +1,80 @@
-# Hold Stay — Gestão completa de imóveis para temporada
+# Hold Stay
 
-Landing page institucional e de captação de leads para a [Hold Stay](https://holdstay.com.br), empresa de gestão de imóveis de curta temporada (Airbnb) em Palmas–TO.
+Site institucional da **Hold Stay**, empresa de gestão de imóveis para hospedagem por temporada em Palmas, Tocantins. A página apresenta os serviços, imóveis, canais de contato e um formulário para proprietários interessados.
 
-## Stack
+Site: [holdstay.com.br](https://holdstay.com.br)
 
-- **Frontend:** HTML, CSS e JavaScript (100% estático, sem framework nem banco de dados)
-- **Contato:** WhatsApp direto + cópia do lead por e-mail via [FormSubmit](https://formsubmit.co)
-- **Deploy:** Vercel
+## Sobre o projeto
 
-## Estrutura de arquivos
+O site é estático e feito com HTML, CSS e JavaScript puro. Não usa framework, etapa de build nem banco de dados. A hospedagem e os deploys são feitos pela Vercel.
 
-```
-├── index.html           ← Página principal (one-page)
-├── privacidade.html     ← Política de Privacidade (LGPD)
-├── config.js            ← Dados de negócio: SITE, PROPERTIES, AREA_CODES
-├── script.js            ← Links, formulário, animações, tema
-├── cenario.js           ← Fundo SVG em camadas com orla de Palmas e prédios ao longe
-├── slider.js            ← Carrossel do portfólio
-├── style.css            ← Estilos globais, tema escuro, responsivo
-├── public/img/          ← Identidade visual, retratos e fotos dos imóveis
-├── vercel.json          ← Configuração de deploy
-└── .vercelignore        ← Arquivos excluídos do deploy estático
-```
+Principais recursos:
 
-## Fluxo do formulário
+- Layout responsivo com temas claro e escuro.
+- Cenário ilustrado da orla de Palmas.
+- Portfólio de imóveis com links para os anúncios.
+- Formulário de contato com validação no navegador e consentimento de privacidade.
+- Envio dos dados do lead por e-mail via FormSubmit e abertura do WhatsApp com uma mensagem preenchida.
+- Política de Privacidade em `privacidade.html`.
 
-1. Usuário preenche o formulário em `#contato` e aceita a Política de Privacidade.
-2. O JavaScript valida os campos no navegador (incluindo DDDs brasileiros válidos).
-3. Ao enviar:
-   - Abre o WhatsApp em nova aba com a mensagem pronta.
-   - Envia nome, telefone/WhatsApp, e-mail e tipo do imóvel para `holdstay.pmw@gmail.com` pelo FormSubmit.
+## Estrutura
 
-> **Ativação inicial:** no primeiro envio, o FormSubmit envia um e-mail para confirmar `holdstay.pmw@gmail.com`. Confirme esse endereço para liberar os próximos envios.
+| Arquivo ou pasta | Função |
+| --- | --- |
+| `index.html` | Página principal e conteúdo do site. |
+| `style.css` | Layout, identidade visual, responsividade e temas. |
+| `script.js` | Links de contato, validação e envio do formulário, tema e interações. |
+| `config.js` | Dados de contato, códigos de área aceitos e lista de imóveis. |
+| `cenario.js` | Ilustração em camadas da orla e dos prédios ao fundo. |
+| `slider.js` | Interações do carrossel de imóveis. |
+| `privacidade.html` | Política de Privacidade. |
+| `public/img/` | Logo, ícones e imagens usados pelo site. |
+| `vercel.json` | Configuração de publicação e redirecionamento da página inicial. |
+| `.vercelignore` | Arquivos que não precisam ser enviados para a Vercel. |
 
-## Cenário
+## Rodar localmente
 
-`cenario.js` desenha a orla de Palmas em camadas SVG: céu, prédios ao longe, lago, ponte Siqueira Campos e calçadão com palmeiras. As cores acompanham os temas claro e escuro do site.
-
-## Como rodar localmente
-
-Basta abrir o `index.html` com qualquer servidor estático, por exemplo:
+É necessário ter Python instalado. Na pasta do projeto, inicie um servidor local:
 
 ```bash
-npx serve .
+python -m http.server 8000
 ```
 
-## Deploy
+Depois, acesse [http://localhost:8000](http://localhost:8000). Para encerrar o servidor, pressione `Ctrl+C` no terminal.
 
-O deploy é automático na Vercel ao fazer `git push` na branch `main`.
+Também é possível usar outro servidor estático. Como o site usa arquivos JavaScript e recursos locais, abrir `index.html` diretamente como arquivo pode não reproduzir o ambiente de hospedagem corretamente.
+
+## Formulário e contatos
+
+Os dados de contato ficam no início de `config.js`, no objeto `SITE`:
+
+```js
+const SITE = {
+  whatsapp: "5521970316623", // código do país + DDD + número, somente dígitos
+  email: "holdstay.pmw@gmail.com",
+  instagram: "hold.stay",
+};
+```
+
+O formulário valida os campos no navegador e, após o envio:
+
+1. Abre o WhatsApp com uma mensagem contendo nome, tipo do imóvel, telefone e e-mail. A pessoa ainda precisa enviar a mensagem no WhatsApp.
+2. Envia os dados do formulário para o endereço definido em `SITE.email`, usando o serviço FormSubmit.
+
+Na primeira utilização, o FormSubmit pode exigir a confirmação do endereço destinatário por e-mail. Se o serviço estiver indisponível ou ainda não estiver ativado, o site informa que o aviso por e-mail falhou e mantém a opção de abrir o WhatsApp.
+
+Links de e-mail do site abrem o aplicativo de e-mail configurado no dispositivo, com assunto e texto inicial preenchidos. A pessoa precisa enviar a mensagem.
+
+## Atualizar os imóveis
+
+Edite a lista `PROPERTIES` em `config.js`. Cada item inclui código, título, destaques, caminho da imagem e link do anúncio. Coloque as imagens correspondentes em `public/img/` e mantenha o caminho do arquivo atualizado na lista.
+
+## Publicação na Vercel
+
+O projeto não precisa de comando de build: a pasta raiz contém os arquivos estáticos do site. Com o repositório conectado à Vercel, um `git push` para a branch de produção configurada inicia um novo deploy. A Vercel também pode gerar deploys de prévia para outras branches, conforme as configurações do projeto.
+
+O `vercel.json` redireciona `/index.html` para `/`, para que a página inicial use a raiz do domínio. O domínio personalizado e a branch de produção são configurados no painel da Vercel.
+
+## Privacidade
+
+O uso e o envio de dados do formulário estão descritos em [`privacidade.html`](privacidade.html). Antes de alterar os campos ou o destino do formulário, atualize também essa política para refletir o fluxo real.
