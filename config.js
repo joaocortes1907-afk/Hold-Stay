@@ -1,6 +1,6 @@
 // ===== CONFIGURAÇÃO (troque pelos dados reais) =====
 const SITE = {
-  whatsapp: "5521970316623",   // WhatsApp que recebe as mensagens (só números: 55 + DDD + número)
+  whatsapp: "5563992826920",   // WhatsApp que recebe as mensagens (só números: 55 + DDD + número)
   email: "holdstay.pmw@gmail.com",
   instagram: "hold.stay",
 };
